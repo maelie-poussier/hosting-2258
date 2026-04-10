@@ -2,6 +2,10 @@
 
 <%= render @article %>
 
+<% @article.photos.each do |photo| %>
+  <%= cl_image_tag photo.key, alt: "alttext", width: 200 %>
+<% end %>
+
 <div>
   <%= link_to "Edit this article", edit_article_path(@article) %> |
   <%= link_to "Back to articles", articles_path %>
